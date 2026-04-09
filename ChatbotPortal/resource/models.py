@@ -189,6 +189,8 @@ class Resource(models.Model):
 
     email = models.EmailField(max_length=100, blank=True, null=True)
 
+    social_media = models.TextField(blank=True, null=True)
+
     index = models.TextField(blank=True, null=True)
 
     website_meta_data = models.TextField(blank=True, null=True)

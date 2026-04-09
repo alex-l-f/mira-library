@@ -69,6 +69,7 @@ export default class ResourceSubmitForm extends Component {
             description: "",
             organization_description: "",
             email: "",
+            social_media: "",
             phone_numbers: "",
             text_numbers: "",
             physical_address: "",
@@ -290,6 +291,8 @@ export default class ResourceSubmitForm extends Component {
         resourceFormData.append("created_by_user", created_by_user);
         resourceFormData.append("created_by_user_pk", created_by_user_pk);
         resourceFormData.append("email", this.state.email);
+        resourceFormData.append("email", this.state.email);
+        resourceFormData.append("social_media", this.state.social_media);  // ← ADD THIS
         resourceFormData.append("description", this.state.description);
         resourceFormData.append("organization_description", this.state.organization_description);
         resourceFormData.append("physical_address", this.state.physical_address);
@@ -873,6 +876,7 @@ export default class ResourceSubmitForm extends Component {
                                                     value={this.state.tags}
                                                     tagCat="Resource Format"
                                                     isRelatedToEmail={resourceTypeRelateEmail => this.setState({ resourceTypeRelateEmail })}
+                                                    isRelatedToSocialMedia={resourceTypeRelateSocialMedia => this.setState({ resourceTypeRelateSocialMedia })} 
                                                     isRelatedToPhonetext={resourceTypeRelateTextnumber => this.setState({ resourceTypeRelateTextnumber })}
                                                     isRelatedToPhonenumber={resourceTypeRelatePhonenumber => this.setState({ resourceTypeRelatePhonenumber })}
                                                     isRelatedToAddress={resourceTypeRelateAddress => this.setState({ resourceTypeRelateAddress })}
@@ -910,19 +914,37 @@ export default class ResourceSubmitForm extends Component {
                                             else
                                                 return ('')
                                         })()}
+                                        {(() => {
+                                            if (this.state.resourceTypeRelateSocialMedia)
+                                                return (
+                                                    <Form.Field>
+                                                        <label>Social Media <Popup content='(Example: @mira_health or instagram.com/mira_health)' trigger={<Icon name='question circle' />} /> </label>
+                                                        <Form.Input
+                                                            fluid
+                                                            name="social_media"
+                                                            onChange={this.handleChange}
+                                                            width={16}
+                                                            value={this.state.social_media}
+                                                            placeholder="@mira_health or instagram.com/mira_health"
+                                                        />
+                                                    </Form.Field>
+                                                );
+                                            else
+                                                return ('')
+                                        })()}
                                         <Divider hidden />
                                         {(() => {
                                             if (this.state.resourceTypeRelateEmail)
                                                 return (
                                                     <Form.Field>
-                                                        <label>Resource Email Address <Popup content='(Example: j.m.nobel@ualberta.ca)' trigger={<Icon name='question circle' />} /> </label>
+                                                        <label>Resource Email Address <Popup content='(Example: example@mdsc.ca)' trigger={<Icon name='question circle' />} /> </label>
                                                         <Form.Input
                                                             fluid
                                                             name="email"
                                                             onChange={this.handleChange}
                                                             width={16}
                                                             value={this.state.email}
-                                                            placeholder="j.m.nobel@ualberta.ca"
+                                                            placeholder="example@mdsc.ca"
                                                         />
                                                     </Form.Field>
                                                 );

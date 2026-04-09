@@ -180,6 +180,7 @@ export default class TagDropdown extends React.Component {
             this.props.isRelatedToPhonenumber(false);
             this.props.isRelatedToPhonetext(false);
             this.props.isRelatedToDefinition(false);
+            this.props.isRelatedToSocialMedia(false);
 
 
 
@@ -198,7 +199,10 @@ export default class TagDropdown extends React.Component {
                             this.props.isRelatedToPhonetext(true);
                         } else if (tagName.includes('informational text')) {
                             this.props.isRelatedToDefinition(true);
+                        } else if (tagName.includes('social media')){
+                            this.props.isRelatedToSocialMedia(true);
                         }
+
                     }
                 )
         }
